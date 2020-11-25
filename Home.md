@@ -22,7 +22,7 @@ Send webcam streams with *gstreamer*:
     gst-launch-1.0 -e v4l2src device=/dev/video4 ! video/x-raw,width=640,height=480,framerate=30/1 ! jpegenc ! fdsink | inartpsend --local-ts --width 640 --height 480 --out-port 5002
 
     # if you only have two camera, send a dummy stream for the third one
-    gst-launch-1.0 videotestsrc pattern=snow ! video/x-raw,width=640,height=480,framerate=30/1 ! jpegenc ! fdsink | inartpsend --jpeg-mode1 --width 640 --height 480 --out-port 5002
+    gst-launch-1.0 videotestsrc pattern=snow ! video/x-raw,width=640,height=480,framerate=30/1 ! jpegenc ! fdsink | inartpsend --jpeg-mode1 --local-ts --width 640 --height 480 --out-port 5002
 
 Receive stream with *inastitch*:
 

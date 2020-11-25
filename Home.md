@@ -27,3 +27,18 @@ Send webcam streams with *gstreamer*:
 Receive stream with *inastitch*:
 
     inastitch --in-matrix inastitch/static/inastitch_matrix.json --in-port0 5000 --in-port1 5001 --in-port2 5002 --fps-limit 30
+
+## Export variable framerate ``inastitch`` output
+In order to write ``inastitch`` output to a file, use the command-line option ``--out-file output.mjpeg``. ``inastitch`` will write an MJPEG file along with a PTS file ``output.mjpeg.pts`` containing the timecode of each frame.
+
+    # 1. Convert MJPEG to H264
+    # output.mjpeg = simple concatenation of JPEG images
+    # output.h264  = simple concatenation of H264 "NAL unit" (= frame)
+    # (both formats do not contain framerate or timecode information)
+    ffmpeg -i output.mjpeg output.h264
+
+    # 2. Add timecodes to video into an MKV container
+    mkvmerge --timestamps 0:output.mjpeg.pts output.h264 -o output.mkv
+
+    # 3. Playback
+    ffplay output.mkv

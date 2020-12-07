@@ -42,3 +42,15 @@ In order to write ``inastitch`` output to a file, use the command-line option ``
 
     # 3. Playback
     ffplay output.mkv
+
+## Process live output with ``gst-launch``
+``inastitch`` writes its output to an MJPEG video file. This output filepath can be replaced with a *named pipe* and redirected to ``gst-launch``:
+
+    # Create a new named pipe
+    mkfifo output-pipe
+
+    # Listen on this pipe with gstreamer
+    cat < output-pipe | gst-launch-1.0 fdsrc ! jpegparse ! jpegdec ! fpsdisplaysink sync=false text-overlay=true
+
+    # Start inastitch and write to pipe
+    inastitch --fps-limit 30 --out-file output-pipe

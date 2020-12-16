@@ -1,4 +1,4 @@
-# How to install
+# How to build
 Tested on:
  - Ubuntu 18.04 (Bionic Beaver)
  - Ubuntu 20.04 (Focal Fossa)
@@ -20,6 +20,7 @@ Tested on:
     ./b2 install link=static
 
 ## Build OpenCV as static libraries
+
 Note: For calibration ``inastitch`` uses the ``SIFT`` algorithm. This algorithm was patented until 2020. Older versions of OpenCV will need additional *non-free* sources and ``-DOPENCV_ENABLE_NONFREE=ON``.
 
 Tested with OpenCV 4.4.0, see release at: https://github.com/opencv/opencv/releases/tag/4.4.0.

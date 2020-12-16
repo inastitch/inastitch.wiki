@@ -1,4 +1,9 @@
-# How to install on Ubuntu 18.04 (Bionic)
+# How to install
+Tested on:
+ - Ubuntu 18.04 (Bionic Beaver)
+ - Ubuntu 20.04 (Focal Fossa)
+ - Debian 10 (Buster)
+
 ## Initial dependencies
 
     sudo apt update
@@ -10,6 +15,7 @@
     mkdir boost && cd boost/
     wget https://dl.bintray.com/boostorg/release/1.74.0/source/boost_1_74_0.tar.bz2
     tar xf boost_1_74_0.tar.bz2
+    cd boost_1_74_0/
     ./bootstrap.sh --prefix=../local/
     ./b2 install link=static
 
